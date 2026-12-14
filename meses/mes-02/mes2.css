@@ -1,0 +1,354 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap');
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    color: #e3ddd2;
+
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+}
+
+/* =========================================
+   FONDO ORIGINAL Y FONDO MUSICAL
+========================================= */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    inset: -3%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Fondo rosa inicial */
+
+body::before {
+    background: linear-gradient(
+        135deg,
+        #f8e7ea,
+        #fce4ec,
+        #fff5f7
+    );
+
+    opacity: 1;
+    animation: entradaRosa 2.8s ease forwards;
+}
+
+/* Fondo de Locked Out of Heaven */
+
+body::after {
+    background:
+        radial-gradient(
+            ellipse at 75% 25%,
+            rgba(124, 116, 104, 0.25),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #464037,
+            #211d18,
+            #12100e,
+            #070605
+        );
+
+    opacity: 1;
+}
+
+/* Transición de entrada */
+
+@keyframes entradaRosa {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Ondulación ambiental */
+
+body.musica-activa::after {
+    animation: ambienteOndulante 18s ease-in-out infinite alternate;
+}
+
+@keyframes ambienteOndulante {
+    0% {
+        transform: scale(1) translate3d(0, 0, 0);
+        background-position: 0% 50%;
+    }
+
+    50% {
+        transform: scale(1.025) translate3d(-0.5%, 0.3%, 0);
+        background-position: 50% 60%;
+    }
+
+    100% {
+        transform: scale(1.04) translate3d(0.5%, -0.3%, 0);
+        background-position: 100% 50%;
+    }
+}
+
+/* =========================================
+   CONTENEDOR Y CARTA
+========================================= */
+
+.contenedor {
+    width: 100%;
+    max-width: 600px;
+    animation: aparecer 1s ease;
+}
+
+.carta {
+    background: color-mix(
+        in srgb,
+        #393129,
+        #211d18 var(--music-percent, 0%)
+    );
+
+    padding: 50px 45px;
+    border-radius: 20px;
+    text-align: center;
+
+    border: 1px solid color-mix(
+        in srgb,
+        #796653,
+        #464037 var(--music-percent, 0%)
+    );
+
+    box-shadow:
+        0 15px 45px rgba(
+            0,
+            0,
+            0,
+            calc(var(--music-progress, 0) * 0.35)
+        );
+
+    color: color-mix(
+        in srgb,
+        #b29a7d,
+        #e3ddd2 var(--music-percent, 0%)
+    );
+
+    transition:
+        background-color 1.2s ease,
+        color 1.2s ease,
+        border-color 1.2s ease,
+        box-shadow 1.2s ease;
+}
+
+/* Transiciones de textos y elementos */
+
+.carta h1,
+.carta h2,
+.carta p,
+.carta .etiqueta,
+.carta .fecha,
+.carta .separador,
+.carta .firma,
+.carta .pie,
+.carta .corazon,
+.carta .volver {
+    transition:
+        color 1.2s ease,
+        background-color 1.2s ease,
+        border-color 1.2s ease,
+        box-shadow 1.2s ease;
+}
+
+/* =========================================
+   ELEMENTOS DE LA CARTA
+========================================= */
+
+.corazon {
+    font-size: 45px;
+    color: #b29a7d;
+    display: block;
+    margin-bottom: 20px;
+    animation: latido 2s infinite;
+}
+
+.etiqueta {
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #b29a7d;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 35px;
+    font-weight: 600;
+    color: #d5c1a7;
+    margin-bottom: 10px;
+}
+
+.fecha {
+    font-size: 13px;
+    color: #b29a7d;
+}
+
+.separador {
+    margin: 30px 0;
+    color: #796653;
+}
+
+.mensaje {
+    text-align: left;
+    font-size: 14px;
+    line-height: 2;
+    font-weight: 300;
+}
+
+.mensaje p {
+    margin-bottom: 18px;
+}
+
+.firma {
+    margin-top: 35px;
+    font-size: 13px;
+}
+
+.firma h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #d5c1a7;
+    margin-top: 8px;
+}
+
+.pie {
+    margin-top: 35px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: #b29a7d;
+}
+
+/* =========================================
+   BOTÓN VOLVER
+========================================= */
+
+.volver {
+    display: inline-block;
+    margin-bottom: 25px;
+    padding: 9px 18px;
+
+    color: #d5c1a7;
+    background: #393129;
+
+    border: 1px solid #796653;
+    border-radius: 30px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+}
+
+.volver:hover {
+    background: #796653;
+    color: #e3ddd2;
+    transform: translateY(-2px);
+}
+/* =========================================
+   AJUSTE DEL VIDEO
+========================================= */
+
+.video-contenedor {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+
+    padding: 0;
+    margin: 0;
+
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.video-jenny {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+
+    margin: 0 auto;
+    border-radius: 14px;
+
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+}
+
+.controles-video {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: var(--ancho-video, 280px);
+    margin: 0 auto;
+}
+
+.progreso-video {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.tiempo-video {
+    flex: 0 0 102px;
+    width: 102px;
+    min-width: 102px;
+    max-width: 102px;
+    text-align: right;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: normal;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.control-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #796653;
+    background: #393129;
+    color: #d5c1a7;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.control-play:hover {
+    background: #796653;
+    color: #e3ddd2;
+    transform: scale(1.06);
+}

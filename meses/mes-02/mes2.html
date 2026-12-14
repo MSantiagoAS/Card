@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Para mi niña ❤️</title>
+
+    <link rel="stylesheet" href="mes2.css" />
+  </head>
+
+  <body>
+    <main class="contenedor">
+      <article class="carta">
+        <a href="../../index.html" class="volver"> ← Volver </a>
+
+        <span class="corazon">♡</span>
+
+        <p class="etiqueta">PARA UNA CHIKITA BIEN LINDA JSJSJ</p>
+
+        <h1>Para Mi Ñiña 🥺</h1>
+
+        <p class="fecha">Nuestro segundo mes ❤️</p>
+
+        <div class="separador">✦</div>
+
+        <!-- =================================
+                 CARTA
+            ================================== -->
+
+        <div class="mensaje">
+          <p>
+            Y pasaban los días y me seguía enamorando de ti. Hay días donde
+            simplemente no sales de mi cabeza, noches donde me quedo pensando en
+            ti, en que tengo a una niña tan hermosa, tan linda, tan especial,
+            tan tierna, tan dulce, tan amorosa y tan comprensiva como mi
+            pareja...
+            <br /><br />
+          </p>
+
+          <p>
+            Y se que para algunas personas puede que estemos llendo rapido,
+            puede que este mal visto, pero sinceramnete no me importa, no me
+            importa porq lo tengo todo contigo, porq me siento seguro contigo,
+            tu energia tan tuya me hace sentir en casa, no recuerdo la vez q he
+            reconocido sentir seguridad, jsjsjss se que tambien me quedan ganas
+            de conocerte, pero ahora que lo pienso nunca he conocido tanto de
+            alguien jsjsjs, no he concido tantas cositas de alguien tan especial
+            para mi, y aun asi no me arrepiento de nada, todo lo que he pasado
+            contigo a pesar de estar atravez de una pantalla, donde no tengo q
+            tocarte, abrazarte, besarte para sentirme amado y especial, y quizas
+            esta relación a distancia me ha enseñado a amar al alma antes de
+            todo, y creeme que yo decido quedarme contigo, amo todo de ti, hasta
+            lo que concideras defectos para mi es una razon de amar esto que te
+            hace tan tu.
+          </p>
+
+          <p>
+            Gracias por ser lo que tanto necesitaba en mi vida, mi mejor amiga,
+            mi confidente, mi queria novia y mi hermosa esposita jsjsjsjs
+          </p>
+
+          <p>
+            Con todo mi amor,
+            <br />
+            Santy~
+          </p>
+          <p>
+            Ahhhhhh y este pedasito de esta cancion me recurda tanto a ti
+            jsjsjsjs, Te Amo muchisisimo
+          </p>
+        </div>
+
+        <!-- =================================
+                 SECCIÓN MUSICAL
+            ================================== -->
+
+        <section class="momento-cancion" id="momento-cancion">
+          <p class="frase-cancion">(cuidado con el volumen jsjsjjs)</p>
+
+          <div class="video-contenedor">
+            <video
+              class="video-jenny"
+              id="videoMusica"
+              playsinline
+              preload="metadata"
+              poster="../../assets/image/poster.jpeg"
+            >
+              <source
+                src="../../assets/music/LockedOutOfHeaven.mp4"
+                type="video/mp4"
+              />
+
+              Tu navegador no puede reproducir este video.
+            </video>
+
+            <!-- CONTROLES PERSONALIZADOS -->
+
+            <div class="controles-video">
+              <button
+                type="button"
+                class="control-play"
+                id="playVideo"
+                aria-label="Reproducir"
+              >
+                <!-- Ícono Play -->
+                <svg
+                  class="icono-play"
+                  width="16"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  style="pointer-events: none"
+                >
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+
+                <!-- Ícono Pausa (oculto al inicio) -->
+                <svg
+                  class="icono-pausa"
+                  width="16"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  style="display: none; pointer-events: none"
+                >
+                  <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" />
+                </svg>
+              </button>
+
+              <input
+                type="range"
+                class="progreso-video"
+                id="barraVideo"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="Progreso del video"
+              />
+
+              <span class="tiempo-video" id="tiempoVideo"> 0:00 </span>
+            </div>
+
+            <p class="dedicatoria">
+              Hay recuerdos que tienen su propia melodía. ♡
+            </p>
+          </div>
+        </section>
+
+        <!-- =================================
+                 PIE DE PÁGINA
+            ================================== -->
+
+        <div class="pie">Hecho especialmente para ti...</div>
+      </article>
+    </main>
+
+    <!-- =====================================
+         JAVASCRIPT
+    ====================================== -->
+
+    <script>
+      // =====================================
+      // CAMBIO PROGRESIVO DEL FONDO
+      // =====================================
+
+      const seccionMusical = document.querySelector("#momento-cancion");
+
+      const video = document.querySelector("#videoMusica");
+
+      let actualizando = false;
+
+      function actualizarAmbiente() {
+        if (!seccionMusical) return;
+
+        const rect = seccionMusical.getBoundingClientRect();
+
+        const inicio = window.innerHeight * 0.85;
+
+        const final = -rect.height + window.innerHeight * 0.15;
+
+        const progreso = Math.max(
+          0,
+          Math.min(1, (inicio - rect.top) / (inicio - final)),
+        );
+
+        // Intensidad del fondo oscuro
+
+        document.body.style.setProperty("--music-progress", progreso);
+
+        // Mezcla de colores de la carta
+
+        document.body.style.setProperty(
+          "--music-percent",
+          `${progreso * 100}%`,
+        );
+
+        // Cambio de paleta
+
+        document.body.classList.toggle("modo-locked", progreso > 0.5);
+
+        // Ondulación del fondo
+
+        document.body.classList.toggle("musica-activa", progreso > 0.01);
+
+        actualizando = false;
+      }
+
+      function solicitarActualizacion() {
+        if (!actualizando) {
+          actualizando = true;
+
+          requestAnimationFrame(actualizarAmbiente);
+        }
+      }
+
+      window.addEventListener("scroll", solicitarActualizacion, {
+        passive: true,
+      });
+
+      window.addEventListener("resize", solicitarActualizacion);
+
+      actualizarAmbiente();
+
+      // =====================================
+      // CONTROLES PERSONALIZADOS DEL VIDEO
+      // =====================================
+
+      const botonPlay = document.querySelector("#playVideo");
+
+      const iconoPlay = botonPlay
+        ? botonPlay.querySelector(".icono-play")
+        : null;
+
+      const iconoPausa = botonPlay
+        ? botonPlay.querySelector(".icono-pausa")
+        : null;
+
+      const barra = document.querySelector("#barraVideo");
+
+      const tiempo = document.querySelector("#tiempoVideo");
+
+      const botonVolumen = document.querySelector("#volumenVideo");
+
+      // Convertir segundos a minutos
+
+      function formatoTiempo(segundos) {
+        if (!Number.isFinite(segundos)) {
+          return "0:00";
+        }
+
+        const minutos = Math.floor(segundos / 60);
+
+        const segundosRestantes = Math.floor(segundos % 60);
+
+        return `${minutos}:${String(segundosRestantes).padStart(2, "0")}`;
+      }
+
+      // Reproducir y pausar
+
+      if (botonPlay && video) {
+        botonPlay.addEventListener("click", async () => {
+          try {
+            if (video.paused) {
+              await video.play();
+            } else {
+              video.pause();
+            }
+          } catch (err) {
+            console.error("Fallo al reproducir:", err);
+          }
+        });
+      }
+
+      // Cambiar icono al reproducir
+
+      video.addEventListener("play", () => {
+        if (iconoPlay) iconoPlay.style.display = "none";
+        if (iconoPausa) iconoPausa.style.display = "block";
+
+        botonPlay.setAttribute("aria-label", "Pausar");
+      });
+
+      // Cambiar icono al pausar
+
+      video.addEventListener("pause", () => {
+        if (iconoPlay) iconoPlay.style.display = "block";
+        if (iconoPausa) iconoPausa.style.display = "none";
+
+        botonPlay.setAttribute("aria-label", "Reproducir");
+      });
+
+      // Actualizar duración
+
+      video.addEventListener("loadedmetadata", () => {
+        tiempo.textContent = `0:00 / ${formatoTiempo(video.duration)}`;
+
+        barra.value = 0;
+      });
+
+      // Actualizar progreso
+
+      video.addEventListener("timeupdate", () => {
+        if (!Number.isFinite(video.duration)) {
+          return;
+        }
+
+        barra.value = (video.currentTime / video.duration) * 100;
+
+        tiempo.textContent = `${formatoTiempo(video.currentTime)} / ${formatoTiempo(video.duration)}`;
+      });
+
+      // Adelantar o retroceder
+
+      barra.addEventListener("input", () => {
+        if (!Number.isFinite(video.duration)) {
+          return;
+        }
+
+        video.currentTime = (barra.value / 100) * video.duration;
+      });
+
+      // Silenciar y activar sonido
+
+      if (botonVolumen) {
+        botonVolumen.addEventListener("click", () => {
+          video.muted = !video.muted;
+
+          botonVolumen.textContent = video.muted ? "×" : "♪";
+
+          botonVolumen.setAttribute(
+            "aria-label",
+            video.muted ? "Activar sonido" : "Silenciar",
+          );
+        });
+      }
+    </script>
+  </body>
+</html>
